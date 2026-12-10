@@ -1,17 +1,9 @@
+## Project Architecture
 
-# RAG-Based Chatbot
+[![View Interactive Architecture](YOUR_PREVIEW_IMAGE_URL)](https://trishnabhattarai.github.io/RAG/)
 
-## Project Architecture & Workflow
+**Click the preview above to explore the interactive Excalidraw diagram.**
 
-Explore the complete architecture and workflow of this RAG-based chatbot.
-
-### Interactive Architecture
-
-[Open Interactive Excalidraw Viewer](https://trishnabhattarai.github.io/RAG/)
-
-View the complete architecture in read-only mode.
-Zoom, pan, and explore the workflow without modifying the original diagram.
-
-### Source Diagram
-
-[View Original Excalidraw File](flow.excalidraw)
+- Zoom and pan
+- Read-only access
+- Full workflow visualization
