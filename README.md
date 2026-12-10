@@ -1,9 +1,6 @@
-## Project Architecture
+## Project Note
 
 [![View Interactive Architecture](https://github.com/trishnabhattarai/RAG/blob/main/Screenshot%202026-12-10%20115106.png)](https://trishnabhattarai.github.io/RAG/)
 
 **Click the preview above to explore the interactive Excalidraw diagram.**
 
-- Zoom and pan
-- Read-only access
-- Full workflow visualization
