@@ -5,16 +5,16 @@ from qdrant_client.models import (
     PointStruct
 )
 
-client = QdrantClient(
+vector_database = QdrantClient(
     path="./qdrant_db"
 )
 
-def create_collection(collection_name):
+def create_collection(collection_name_container):
 
-    if not client.collection_exists(collection_name):
+    if not vector_database.collection_exists(collection_name_container):
 
-        client.create_collection(
-            collection_name=collection_name,
+        vector_database.create_collection(
+            collection_name=collection_name_container,
             vectors_config=VectorParams(
                 size=384,
                 distance=Distance.COSINE
