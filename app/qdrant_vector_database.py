@@ -43,7 +43,7 @@ def store_embeddings(chunks, embeddings):
             )
         )
 
-    client.upsert(
+    vector_database.upsert(
         collection_name=collection_name,
         points=points
     )
