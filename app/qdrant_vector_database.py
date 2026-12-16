@@ -47,5 +47,3 @@ def store_embeddings(chunks, embeddings):
         collection_name=collection_name,
         points=points
     )
-
-    return "Embeddings stored successfully!"
