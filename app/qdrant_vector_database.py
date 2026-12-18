@@ -4,7 +4,7 @@ from qdrant_client.models import (
     VectorParams,
     PointStruct
 )
-
+collection_name = "document_collection"
 vector_database = QdrantClient(
     path="./qdrant_db"
 )
@@ -23,7 +23,7 @@ def create_collection(collection_name_container):
 
 def store_embeddings(chunks, embeddings):
 
-    collection_name = "document_collection"
+    
 
     create_collection(collection_name)
 
