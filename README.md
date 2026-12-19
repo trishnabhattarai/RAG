@@ -4,4 +4,4 @@
 
 **Click the preview above to explore the interactive Excalidraw diagram.**
 
-[Debugging](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151015.png)
+![Debugging](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151015.png)
