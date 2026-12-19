@@ -1,6 +1,13 @@
-## Project Note: PDF Text Extraction Debugging
+## Project Architecture
+
+[![View Interactive Architecture](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-10%20115106.png)](https://trishnabhattarai.github.io/RAG/)
+
+**Click the preview above to explore the interactive RAG architecture diagram.**
+
+PDF Text Extraction Debugging
 
 During the development of this RAG-based chatbot, I encountered an issue where the PDF text extraction function returned only the content from the last page instead of extracting the complete document.
+![PDF Extraction Testing](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151015.png)
 
 ### 1. Identifying the Problem
 
@@ -15,15 +22,23 @@ To identify the root cause, I tested the PDF extraction process independently an
 I introduced an accumulator variable (`extracted_text`) to combine the content of every page instead of overwriting it.
 
 ```python
-extracted_text = ""
+import pymupdf
 
-for page in document:
-    text_of_each_page = page.get_text("text")
-    extracted_text += text_of_each_page + "\n"
+def extract_text_from_pdf(file_path):
 
-document.close()
+    document = pymupdf.open(file_path)
 
-return extracted_text
+    extracted_text = ""
+
+    for page in document:
+
+        text_of_each_page = page.get_text("text")
+
+        extracted_text += text_of_each_page + "\n"
+
+    document.close()
+
+    return extracted_text
 ```
 
 ### 4. Result and Key Learning
@@ -32,18 +47,9 @@ The updated implementation successfully extracts and combines text from all PDF 
 
 This debugging experience helped me understand the importance of variable assignment, loop execution, and data accumulation in Python. It also highlighted how an issue in the initial document ingestion stage can affect the entire RAG pipeline, including text chunking, embedding generation, retrieval, and final LLM responses.
 
-### Debugging Screenshots
-
-![PDF Extraction Testing](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151015.png)
-
 ![Identifying the Extraction Issue](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151717.png)
 
 ![Verifying the Extraction Output](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20155050.png)
 
 ---
 
-## Project Architecture
-
-[![View Interactive Architecture](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-10%20115106.png)](https://trishnabhattarai.github.io/RAG/)
-
-**Click the preview above to explore the interactive RAG architecture diagram.**
