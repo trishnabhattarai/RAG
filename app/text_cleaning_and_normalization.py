@@ -1,6 +1,5 @@
 import unicodedata
 import re
-from text_extraction import text_of_each_page
 
 def clean_text(text):
     

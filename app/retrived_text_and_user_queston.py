@@ -1,4 +1,4 @@
-from llm import llm
+from app.llm import llm
 def retrived_texts_and_user_question(retrived_content, user_question):
     combined_retrived_text= "\n\n".join(
        each_point.payload["text"] 
@@ -14,3 +14,4 @@ question:{user_question}
 """   
 
     answer= llm.invoke(prompt) 
+    return answer.content

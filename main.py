@@ -5,6 +5,7 @@ from app.text_chunking import chunk_text
 from app.text_embedding import generate_embeddings
 from app.qdrant_vector_database import store_embeddings
 from app.semantic_retrival import semantic_retrival
+from app.retrived_text_and_user_queston import retrived_texts_and_user_question
 
 document= fitz.open("Trishna_Bhattarai_CV_AI.pdf")
 
@@ -16,4 +17,5 @@ store_embeddings(chunked_text, embeddings)
 user_question= input("What question u wana to ask?")
 question_embedding= generate_embeddings([user_question])[0]
 retrive_content= semantic_retrival(question_embedding)
-
+generated_answer= retrived_texts_and_user_question(retrive_content, user_question)
+print(generated_answer)
