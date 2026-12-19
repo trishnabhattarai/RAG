@@ -5,7 +5,7 @@
 **Click the preview above to explore the interactive RAG architecture diagram.**
 
 ## Debugging
-###PDF Text Extraction
+### PDF Text Extraction
 
 During the development of this RAG-based chatbot, I encountered an issue where the PDF text extraction function returned only the content from the last page instead of extracting the complete document.
 ![PDF Extraction Testing](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-19%20151015.png)
