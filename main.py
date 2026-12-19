@@ -10,6 +10,7 @@ from app.retrived_text_and_user_queston import retrived_texts_and_user_question
 document= fitz.open("Trishna_Bhattarai_CV_AI.pdf")
 
 extracted_text= extract_text_from_pdf(document)
+
 cleaned_text= clean_text(extracted_text)
 chunked_text= chunk_text(cleaned_text)
 embeddings= generate_embeddings(chunked_text)
@@ -17,5 +18,6 @@ store_embeddings(chunked_text, embeddings)
 user_question= input("What question u wana to ask?")
 question_embedding= generate_embeddings([user_question])[0]
 retrive_content= semantic_retrival(question_embedding)
+retrive_content = semantic_retrival(question_embedding)
 generated_answer= retrived_texts_and_user_question(retrive_content, user_question)
 print(generated_answer)
