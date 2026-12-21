@@ -33,7 +33,20 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
+      # Automatically sync the latest Excalidraw notes
+      - name: Sync Excalidraw notes
+        run: |
+          if [ ! -f flow.excalidraw ]; then
+            echo "Error: flow.excalidraw not found!"
+            exit 1
+          fi
+          mkdir -p public
+          cp flow.excalidraw public/flow.excalidraw
+          echo "Excalidraw notes synced successfully!"
+
+      # Build the application with updated notes
+      - name: Build application
+        run: npm run build
 
       - uses: actions/configure-pages@v5
 
