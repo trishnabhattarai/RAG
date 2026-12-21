@@ -1,4 +1,4 @@
-## Project Architecture
+## Project Note
 
 [![View Interactive Architecture](https://github.com/trishnabhattarai/RAG/blob/main/image/Screenshot%202026-12-10%20115106.png)](https://trishnabhattarai.github.io/RAG/)
 
