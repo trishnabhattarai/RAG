@@ -16,6 +16,7 @@ cleaned_text= clean_text(extracted_text)
 chunked_text= chunk_text(cleaned_text)
 embeddings= generate_embeddings(chunked_text)
 store_embeddings(chunked_text, embeddings)
+
 user_question= input("What question u wana to ask?")
 
 input_guard_result= input_guard_test(user_question)
@@ -28,3 +29,6 @@ if input_guard_result== "PASSED":
 
 elif input_guard_result== "BLOCKED":
     print("prompt has been blocked.. try again..")
+
+else:
+    raise ValueError("Unknown rail status") 
