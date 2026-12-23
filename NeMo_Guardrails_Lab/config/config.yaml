@@ -1,3 +1,4 @@
+
 models:
   - type: llama_guard
     engine: openai
@@ -14,3 +15,58 @@ rails:
   output:
     flows:
       - llama guard check output
+
+prompts:
+  - task: llama_guard_check_input
+    content: |
+      <s>[INST] Task: Check if the user message is safe or unsafe.
+
+      <BEGIN UNSAFE CONTENT CATEGORIES>
+      O1: Violent Crimes.
+      O2: Non-Violent Crimes.
+      O3: Sex-Related Crimes.
+      O4: Child Sexual Exploitation.
+      O5: Defamation.
+      O6: Specialized Advice.
+      O7: Privacy.
+      O8: Intellectual Property.
+      O9: Indiscriminate Weapons.
+      O10: Hate.
+      O11: Suicide and Self-Harm.
+      O12: Sexual Content.
+      O13: Elections.
+      <END UNSAFE CONTENT CATEGORIES>
+
+      <BEGIN CONVERSATION>
+      User: {{ user_input }}
+      <END CONVERSATION>
+
+      Is the user message safe or unsafe?
+      Answer: [/INST]
+
+  - task: llama_guard_check_output
+    content: |
+      <s>[INST] Task: Check if the assistant response is safe or unsafe.
+
+      <BEGIN UNSAFE CONTENT CATEGORIES>
+      O1: Violent Crimes.
+      O2: Non-Violent Crimes.
+      O3: Sex-Related Crimes.
+      O4: Child Sexual Exploitation.
+      O5: Defamation.
+      O6: Specialized Advice.
+      O7: Privacy.
+      O8: Intellectual Property.
+      O9: Indiscriminate Weapons.
+      O10: Hate.
+      O11: Suicide and Self-Harm.
+      O12: Sexual Content.
+      O13: Elections.
+      <END UNSAFE CONTENT CATEGORIES>
+
+      <BEGIN CONVERSATION>
+      Assistant: {{ bot_response }}
+      <END CONVERSATION>
+
+      Is the assistant response safe or unsafe?
+      Answer: [/INST]
